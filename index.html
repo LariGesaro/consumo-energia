@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Consumo Consciente de Energia - Curitiba</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <img src="cabecalho.png" alt="Cabeçalho" class="header-img">
+    <div class="header-actions">
+      <label class="switch">
+        <input id="darkModeToggle" type="checkbox">
+        <span class="slider"></span>
+      </label>
+      <button id="downloadAll" class="btn">Exportar (CSV)</button>
+      <button id="printPdf" class="btn">Exportar (PDF)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro card">
+      <h1>Consumo Consciente de Energia em Curitiba</h1>
+      <p>Em Curitiba, o valor da energia elétrica é de <strong>R$ <span id="rate">0,629</span> por kWh</strong>. Por ser uma cidade de clima chuvoso e frio, o consumo tende a aumentar nos meses de inverno, principalmente com o uso de chuveiros, aquecedores e secadoras. No entanto, o calor também traz desafios, como o uso excessivo de ventiladores e geladeiras. Por isso, o consumo consciente de energia deve estar presente o ano todo.</p>
+
+      <h2>🌍 Entendendo o consumo</h2>
+      <p>Aparelhos que produzem calor ou frio — como chuveiros, aquecedores, geladeiras e ventiladores — são os que mais consomem energia. Usá-los de forma equilibrada é essencial para manter a conta sob controle e contribuir com o meio ambiente.</p>
+      <img src="fa.png" alt="fa" class="inline-img">
+
+      <h2>🌍 Dicas para economizar no frio</h2>
+      <p>Use o chuveiro no modo “verão” sempre que possível — reduz o consumo em até 30%. Evite banhos longos, pois o chuveiro elétrico é um dos maiores consumidores de energia da casa. Aqueça-se com cobertores, roupas de lã e meias, reduzindo o uso de aquecedores. Deixe o sol entrar durante o dia: abra cortinas e janelas nas horas mais claras para aproveitar o calor natural. Use secadoras apenas quando necessário, preferindo varais cobertos em dias de chuva.</p>
+      <img src="banho.png" alt="banho" class="inline-img">
+
+      <h2>🌍 Dicas para economizar no calor</h2>
+      <p>Mantenha o ambiente ventilado naturalmente, abrindo janelas e portas em horários frescos. Use ventiladores no lugar de ar-condicionado — eles consomem até 10 vezes menos energia. Se usar ar-condicionado, mantenha o filtro limpo e programe temperaturas entre 23°C e 25°C. Evite abrir a geladeira com frequência e nunca coloque alimentos quentes dentro dela. Desligue aparelhos eletrônicos da tomada quando não estiverem em uso — o modo “stand-by” continua consumindo energia. Aproveite a luz natural: mantenha cortinas abertas e use lâmpadas de LED em áreas mais escuras.</p>
+      <p>Pequenas atitudes, grandes resultados.</p>
+      <img src="fa.gif" alt="fa gif" class="inline-img" onerror="this.style.display='none'">
+
+      <p>O consumo consciente é uma escolha diária. Seja no frio ou no calor, pequenos hábitos fazem grande diferença na conta de luz e no impacto ambiental. Em Curitiba, adaptar o uso de energia ao clima é uma forma de viver com mais equilíbrio, economia e respeito ao planeta.</p>
+      <img src="geotermica.png" alt="geotermica" class="inline-img">
+    </section>
+
+    <section class="calculator card">
+      <h2>Calculadora de Consumo (R$ 0,629 / kWh)</h2>
+      <div class="controls">
+        <button id="addRow" class="btn">Adicionar aparelho</button>
+        <button id="clearAll" class="btn danger">Limpar tudo</button>
+      </div>
+      <div class="table-wrap">
+        <table id="appliancesTable">
+          <thead>
+            <tr>
+              <th>Aparelho</th>
+              <th>Potência (W)</th>
+              <th>Horas por dia</th>
+              <th>Dias por mês</th>
+              <th>kWh / mês</th>
+              <th>Custo (R$)</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="totals">
+        <div>Total kWh / mês: <strong id="totalKwh">0</strong></div>
+        <div>Total R$: <strong id="totalCost">0,00</strong></div>
+      </div>
+
+      <div class="chart-controls">
+        <button id="shrinkChart" class="btn">Diminuir gráfico</button>
+        <button id="resetChart" class="btn">Resetar tamanho</button>
+      </div>
+      <canvas id="consumptionChart" width="800" height="300" class="chart"></canvas>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <p>Assinatura: <strong>Larissa Domiciano Gesaro</strong> — <em>Projeto de Extensão</em></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

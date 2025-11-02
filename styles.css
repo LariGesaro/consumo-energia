@@ -1,0 +1,63 @@
+:root {
+  --accent1: #a8edea;
+  --accent2: #89f7fe;
+  --accent3: #66a6ff;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --text: #033;
+  --muted: #155;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, Segoe UI, Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, var(--accent2), var(--accent3));
+  background-size: 400% 400%;
+  animation: waterFlow 20s ease infinite;
+  color: var(--text);
+}
+
+@keyframes waterFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.site-header {display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+.header-img{height:70px;object-fit:contain}
+.header-actions{display:flex;gap:8px;align-items:center}
+.container{max-width:1100px;margin:18px auto;padding:12px}
+.card{background:var(--card-bg);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.06);margin-bottom:16px}
+.inline-img{max-width:120px;margin:10px 0;display:inline-block;vertical-align:middle}
+.calculator .controls{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.btn{background:#007f7f;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;transition:background 0.3s}
+.btn:hover{background:#009999}
+.btn.danger{background:#b22222}
+.table-wrap{overflow:auto;max-height:320px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;border-bottom:1px solid rgba(0,0,0,0.06);text-align:left}
+input[type="number"], input[type="text"]{width:100%;padding:6px;border-radius:6px;border:1px solid rgba(0,0,0,0.12)}
+.totals{display:flex;gap:20px;justify-content:flex-end;padding-top:8px}
+.chart{width:100%;max-width:100%;display:block;border-radius:8px;background:transparent}
+.site-footer{padding:12px;text-align:center;color:var(--muted)}
+
+/* Dark mode */
+body.dark{background:linear-gradient(135deg,#012b2b,#01383a);color:#dff}
+body.dark .card{background:rgba(0,0,0,0.35)}
+body.dark .btn{background:#0a9}
+
+/* switch */
+/* changed from display:none to invisible but focusable so label clicks and keyboard work reliably */
+.switch{position:relative;display:inline-block;width:54px;height:28px}
+.switch input{position:absolute;opacity:0;width:1px;height:1px;left:-9999px}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#ccc;border-radius:34px;transition:.3s}
+.slider:before{position:absolute;content:"";height:22px;width:22px;left:4px;top:3px;background:white;border-radius:50%;transition:.3s}
+.switch input:checked + .slider{background:#006}
+.switch input:checked + .slider:before{transform:translateX(26px)}
+
+/* responsive */
+@media(max-width:700px){
+  .header-img{height:54px}
+  .container{padding:8px}
+  .inline-img{max-width:80px}
+}
